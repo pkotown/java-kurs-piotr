@@ -11,17 +11,34 @@ public class BankApp {
         do {
             printOptions();
             option = sc.nextInt();
+            int accountNumber;
             switch (option) {
                 case 1:
                     printAccounts(owners, balances);
                     break;
                 case 2:
                     System.out.println("Podaj numer konta do zlecenia wpłaty: ");
-                    int accountNumber = sc.nextInt();
+                    accountNumber = sc.nextInt();
                     if (accountNumber <= balances.length-1 && accountNumber >= 0) {
                         System.out.println("Podaj kwotę wpłaty: ");
                         double amount = sc.nextDouble();
                         deposit(accountNumber, balances, amount);
+                    } else {
+                        System.out.println("Nie ma takiego numeru konta!");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Podaj numer konta do zlecenia wypłaty: ");
+                    accountNumber = sc.nextInt();
+                    if (accountNumber <= balances.length-1 && accountNumber >= 0) {
+                        System.out.println("Podaj kwotę wypłaty: ");
+                        double amount = sc.nextDouble();
+                        boolean successWithdraw = withdraw(accountNumber, balances, amount);
+                        if (successWithdraw) {
+                            System.out.println("Środki zostały wypłacone");
+                        } else {
+                            System.out.println("Nie udało się wypłacić środków");
+                        }
                     } else {
                         System.out.println("Nie ma takiego numeru konta!");
                     }
@@ -48,14 +65,24 @@ public class BankApp {
     private static void deposit(int accountNumber, double[] balances, double amount) {
         if (amount > 0) {
             balances[accountNumber] += amount;
-        }
-        else {
+        } else {
             System.out.println("Kwota musi być większa od 0!");
         }
     }
 
-    private static boolean withdraw() {
-        return true;
+    private static boolean withdraw(int accountNumber, double[] balances, double amount) {
+        if (amount > 0 && balances[accountNumber] >= amount) {
+            balances[accountNumber] -= amount;
+            return true;
+        } else if (amount <= 0) {
+            System.out.println("Kwota musi być większa od 0!");
+            return false;
+        } else if (amount > balances[accountNumber]) {
+            System.out.println("Brak wystarczającej ilości środków na koncie!");
+            return false;
+        } else {
+            return false;
+        }
     }
 
     private static void transfer() {
