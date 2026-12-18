@@ -43,6 +43,15 @@ public class BankApp {
                         System.out.println("Nie ma takiego numeru konta!");
                     }
                     break;
+                case 4:
+                    System.out.println("Podaj numer konta nadawcy przelewu: ");
+                    int fromAccount = sc.nextInt();
+                    System.out.println("Podaj numer konta odbiorcy przelewu: ");
+                    int toAccount = sc.nextInt();
+                    System.out.println("Podaj kwotę przelewu: ");
+                    double amount = sc.nextDouble();
+                    transfer(fromAccount, toAccount, amount, balances);
+                    break;
                 case 0:
                     System.out.println("Do widzenia!");
                     sc.close();
@@ -85,7 +94,7 @@ public class BankApp {
         }
     }
 
-    private static void transfer() {
+    private static void transfer(int fromAccount, int toAccount, double amount, double[] balances) {
 
     }
 
