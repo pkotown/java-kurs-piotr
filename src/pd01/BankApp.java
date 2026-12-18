@@ -15,6 +15,17 @@ public class BankApp {
                 case 1:
                     printAccounts(owners, balances);
                     break;
+                case 2:
+                    System.out.println("Podaj numer konta do zlecenia wpłaty: ");
+                    int accountNumber = sc.nextInt();
+                    if (accountNumber <= balances.length-1 && accountNumber >= 0) {
+                        System.out.println("Podaj kwotę wpłaty: ");
+                        double amount = sc.nextDouble();
+                        deposit(accountNumber, balances, amount);
+                    } else {
+                        System.out.println("Nie ma takiego numeru konta!");
+                    }
+                    break;
                 case 0:
                     System.out.println("Do widzenia!");
                     sc.close();
@@ -34,8 +45,13 @@ public class BankApp {
         }
     }
 
-    private static void deposit() {
-
+    private static void deposit(int accountNumber, double[] balances, double amount) {
+        if (amount > 0) {
+            balances[accountNumber] += amount;
+        }
+        else {
+            System.out.println("Kwota musi być większa od 0!");
+        }
     }
 
     private static boolean withdraw() {
