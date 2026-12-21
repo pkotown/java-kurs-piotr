@@ -3,6 +3,7 @@ package pd02;
 public class BankAccount {
     private String owner;
     private double balance;
+    private int successfulOperations;
 
     public BankAccount(String owner, double balance) {
         this.owner = owner;
@@ -17,9 +18,14 @@ public class BankAccount {
         return balance;
     }
 
+    public int getSuccessfulOperations() {
+        return successfulOperations;
+    }
+
     public boolean deposit(double amount) {
         if (amount > 0) {
             balance += amount;
+            successfulOperations++;
             return true;
         } else {
             System.out.println("Kwota musi być większa od 0!");
@@ -34,8 +40,12 @@ public class BankAccount {
         } else if (amount > balance) {
             System.out.println("Brak wystarczającej ilości środków na koncie!");
             return false;
+        } else if (amount > 2000) {
+            System.out.println("Jednorazowo można wypłacić max. 2000 zł!");
+            return false;
         } else {
             balance -= amount;
+            successfulOperations++;
             return true;
         }
     }

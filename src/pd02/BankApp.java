@@ -90,7 +90,8 @@ public class BankApp {
         for (int i = 0; i < accounts.length; i++) {
             System.out.println("Numer konta: " + i +
                     " | Właściciel: " + accounts[i].getOwner() +
-                    " | Saldo: " + accounts[i].getBalance());
+                    " | Saldo: " + accounts[i].getBalance() +
+                    " | Liczba udanych operacji: " + accounts[i].getSuccessfulOperations());
             System.out.println();
         }
     }
