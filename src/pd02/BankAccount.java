@@ -39,4 +39,14 @@ public class BankAccount {
             return true;
         }
     }
+
+    public boolean transfer(double amount, BankAccount receiver) {
+        boolean successWithdraw = this.withdraw(amount);
+        if (successWithdraw) {
+            receiver.deposit(amount);
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

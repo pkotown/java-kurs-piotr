@@ -59,7 +59,7 @@ public class BankApp {
                         if (isValidAccount(toAccount, accounts)) {
                             System.out.println("Podaj kwotę przelewu: ");
                             double amount = sc.nextDouble();
-                            boolean successTransfer = transfer(fromAccount, toAccount, amount, accounts);
+                            boolean successTransfer = accounts[fromAccount].transfer(amount, accounts[toAccount]);
                             if (successTransfer) {
                                 System.out.println("Przelew został wykonany pomyślnie!");
                             } else {
@@ -92,16 +92,6 @@ public class BankApp {
                     " | Właściciel: " + accounts[i].getOwner() +
                     " | Saldo: " + accounts[i].getBalance());
             System.out.println();
-        }
-    }
-
-    private static boolean transfer(int fromAccount, int toAccount, double amount, BankAccount[] accounts) {
-        boolean successWithdraw = accounts[fromAccount].withdraw(amount);
-        if (successWithdraw) {
-            accounts[toAccount].deposit(amount);
-            return true;
-        } else {
-            return false;
         }
     }
 
