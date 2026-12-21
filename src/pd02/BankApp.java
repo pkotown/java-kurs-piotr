@@ -5,8 +5,10 @@ import java.util.Scanner;
 public class BankApp {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String[] owners = {"Anna", "Bartek", "Celina"};
-        double[] balances = {1000, 250, 0};
+        BankAccount[] accounts = {new BankAccount("Anna", 1000),
+                new BankAccount("Bartek", 250),
+                new BankAccount("Celina", 0)};
+
         int option;
         do {
             printOptions();
@@ -14,15 +16,20 @@ public class BankApp {
             int accountNumber;
             switch (option) {
                 case 1:
-                    printAccounts(owners, balances);
+                    printAccounts(accounts);
                     break;
                 case 2:
                     System.out.println("Podaj numer konta do zlecenia wpłaty: ");
                     accountNumber = sc.nextInt();
-                    if (isValidAccount(accountNumber, balances)) {
+                    if (isValidAccount(accountNumber, accounts)) {
                         System.out.println("Podaj kwotę wpłaty: ");
                         double amount = sc.nextDouble();
-                        deposit(accountNumber, balances, amount);
+                        boolean successDeposit = accounts[accountNumber].deposit(amount);
+                        if (successDeposit) {
+                            System.out.println("Pomyślnie wpłacono " + amount + " zł na konto " + accounts[accountNumber].getOwner());
+                        } else {
+                            System.out.println("Nie udało się wpłacić środków");
+                        }
                     } else {
                         System.out.println("Nie ma takiego numeru konta!");
                     }
@@ -30,12 +37,12 @@ public class BankApp {
                 case 3:
                     System.out.println("Podaj numer konta do zlecenia wypłaty: ");
                     accountNumber = sc.nextInt();
-                    if (isValidAccount(accountNumber, balances)) {
+                    if (isValidAccount(accountNumber, accounts)) {
                         System.out.println("Podaj kwotę wypłaty: ");
                         double amount = sc.nextDouble();
-                        boolean successWithdraw = withdraw(accountNumber, balances, amount);
+                        boolean successWithdraw = accounts[accountNumber].withdraw(amount);
                         if (successWithdraw) {
-                            System.out.println("Środki zostały wypłacone");
+                            System.out.println("Pomyślnie wypłacono " + amount + " zł z konta " + accounts[accountNumber].getOwner());
                         } else {
                             System.out.println("Nie udało się wypłacić środków");
                         }
@@ -46,13 +53,13 @@ public class BankApp {
                 case 4:
                     System.out.println("Podaj numer konta nadawcy przelewu: ");
                     int fromAccount = sc.nextInt();
-                    if (isValidAccount(fromAccount, balances)) {
+                    if (isValidAccount(fromAccount, accounts)) {
                         System.out.println("Podaj numer konta odbiorcy przelewu: ");
                         int toAccount = sc.nextInt();
-                        if (isValidAccount(toAccount, balances)) {
+                        if (isValidAccount(toAccount, accounts)) {
                             System.out.println("Podaj kwotę przelewu: ");
                             double amount = sc.nextDouble();
-                            boolean successTransfer = transfer(fromAccount, toAccount, amount, balances);
+                            boolean successTransfer = transfer(fromAccount, toAccount, amount, accounts);
                             if (successTransfer) {
                                 System.out.println("Przelew został wykonany pomyślnie!");
                             } else {
@@ -75,46 +82,23 @@ public class BankApp {
         } while (option != 0);
     }
 
-    private static boolean isValidAccount(int accountNumber, double[] balances) {
-        return accountNumber <= balances.length - 1 && accountNumber >= 0;
+    private static boolean isValidAccount(int accountNumber, BankAccount[] accounts) {
+        return accountNumber <= accounts.length - 1 && accountNumber >= 0;
     }
 
-    private static void printAccounts(String[] owners, double[] balances) {
-        for (int i = 0; i < owners.length; i++) {
+    private static void printAccounts(BankAccount[] accounts) {
+        for (int i = 0; i < accounts.length; i++) {
             System.out.println("Numer konta: " + i +
-                    " | Właściciel: " + owners[i] +
-                    " | Saldo: " + balances[i]);
+                    " | Właściciel: " + accounts[i].getOwner() +
+                    " | Saldo: " + accounts[i].getBalance());
             System.out.println();
         }
     }
 
-    private static void deposit(int accountNumber, double[] balances, double amount) {
-        if (amount > 0) {
-            balances[accountNumber] += amount;
-        } else {
-            System.out.println("Kwota musi być większa od 0!");
-        }
-    }
-
-    private static boolean withdraw(int accountNumber, double[] balances, double amount) {
-        if (amount > 0 && balances[accountNumber] >= amount) {
-            balances[accountNumber] -= amount;
-            return true;
-        } else if (amount <= 0) {
-            System.out.println("Kwota musi być większa od 0!");
-            return false;
-        } else if (amount > balances[accountNumber]) {
-            System.out.println("Brak wystarczającej ilości środków na koncie!");
-            return false;
-        } else {
-            return false;
-        }
-    }
-
-    private static boolean transfer(int fromAccount, int toAccount, double amount, double[] balances) {
-        boolean successWithdraw = withdraw(fromAccount, balances, amount);
+    private static boolean transfer(int fromAccount, int toAccount, double amount, BankAccount[] accounts) {
+        boolean successWithdraw = accounts[fromAccount].withdraw(amount);
         if (successWithdraw) {
-            deposit(toAccount, balances, amount);
+            accounts[toAccount].deposit(amount);
             return true;
         } else {
             return false;

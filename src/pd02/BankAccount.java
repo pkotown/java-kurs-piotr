@@ -17,11 +17,13 @@ public class BankAccount {
         return balance;
     }
 
-    public void deposit(double amount) {
+    public boolean deposit(double amount) {
         if (amount > 0) {
             balance += amount;
+            return true;
         } else {
             System.out.println("Kwota musi być większa od 0!");
+            return false;
         }
     }
 
