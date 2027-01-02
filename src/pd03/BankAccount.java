@@ -5,7 +5,10 @@ public class BankAccount {
     private double balance;
     private int successfulOperations;
     private int number;
-    private static int accountCounter = 1000;
+
+    private static final int START_NUMBER = 1000;
+    private static int accountCounter = START_NUMBER;
+
 
     public BankAccount(String owner, double balance) {
         this.owner = owner;
@@ -16,6 +19,10 @@ public class BankAccount {
 
     public BankAccount(String owner) {
         this(owner, 0);
+    }
+
+    public static int getAccountsCount() {
+        return accountCounter - START_NUMBER;
     }
 
     public int getNumber() {

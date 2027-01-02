@@ -17,6 +17,7 @@ public class BankApp {
             int accountNumber;
             switch (option) {
                 case 1:
+                    System.out.println("Liczba kont w naszym banku: " + BankAccount.getAccountsCount());
                     printAccounts(accounts);
                     break;
                 case 2:
