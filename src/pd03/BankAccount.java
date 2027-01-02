@@ -14,6 +14,10 @@ public class BankAccount {
         this.number = accountCounter;
     }
 
+    public BankAccount(String owner) {
+        this(owner, 0);
+    }
+
     public int getNumber() {
         return number;
     }
