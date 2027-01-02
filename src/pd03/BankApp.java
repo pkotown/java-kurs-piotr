@@ -19,7 +19,7 @@ public class BankApp {
                     printAccounts(accounts);
                     break;
                 case 2:
-                    System.out.println("Podaj numer konta do zlecenia wpłaty: ");
+                    System.out.println("Podaj numer pozycji do zlecenia wpłaty: ");
                     accountNumber = sc.nextInt();
                     if (isValidAccount(accountNumber, accounts)) {
                         System.out.println("Podaj kwotę wpłaty: ");
@@ -31,11 +31,11 @@ public class BankApp {
                             System.out.println("Nie udało się wpłacić środków");
                         }
                     } else {
-                        System.out.println("Nie ma takiego numeru konta!");
+                        System.out.println("Nie ma takiego numeru pozycji!");
                     }
                     break;
                 case 3:
-                    System.out.println("Podaj numer konta do zlecenia wypłaty: ");
+                    System.out.println("Podaj numer pozycji do zlecenia wypłaty: ");
                     accountNumber = sc.nextInt();
                     if (isValidAccount(accountNumber, accounts)) {
                         System.out.println("Podaj kwotę wypłaty: ");
@@ -47,14 +47,14 @@ public class BankApp {
                             System.out.println("Nie udało się wypłacić środków");
                         }
                     } else {
-                        System.out.println("Nie ma takiego numeru konta!");
+                        System.out.println("Nie ma takiego numeru pozycji!");
                     }
                     break;
                 case 4:
-                    System.out.println("Podaj numer konta nadawcy przelewu: ");
+                    System.out.println("Podaj numer pozycji nadawcy przelewu: ");
                     int fromAccount = sc.nextInt();
                     if (isValidAccount(fromAccount, accounts)) {
-                        System.out.println("Podaj numer konta odbiorcy przelewu: ");
+                        System.out.println("Podaj numer pozycji odbiorcy przelewu: ");
                         int toAccount = sc.nextInt();
                         if (isValidAccount(toAccount, accounts)) {
                             System.out.println("Podaj kwotę przelewu: ");
@@ -66,10 +66,10 @@ public class BankApp {
                                 System.out.println("Przelew nie został wykonany!");
                             }
                         } else {
-                            System.out.println("Nie ma takiego numeru konta odbiorcy!");
+                            System.out.println("Nie ma takiego numeru pozycji odbiorcy!");
                         }
                     } else {
-                        System.out.println("Nie ma takiego numeru konta nadawcy!");
+                        System.out.println("Nie ma takiego numeru pozycji nadawcy!");
                     }
                     break;
                 case 0:
@@ -88,7 +88,8 @@ public class BankApp {
 
     private static void printAccounts(BankAccount[] accounts) {
         for (int i = 0; i < accounts.length; i++) {
-            System.out.println("Numer konta: " + i +
+            System.out.println("Numer konta: " + accounts[i].getNumber() +
+                    " | Pozycja: " + i +
                     " | Właściciel: " + accounts[i].getOwner() +
                     " | Saldo: " + accounts[i].getBalance() +
                     " | Liczba udanych operacji: " + accounts[i].getSuccessfulOperations());
